@@ -1,5 +1,6 @@
+// Bản port 26.3: Loom không remap (26.x không còn obfuscate), tên Mojang.
 plugins {
-    id 'fabric-loom' version '1.16-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
 
@@ -11,24 +12,27 @@ base {
 }
 
 repositories {
-    maven { url 'https://www.cursemaven.com' }
-    maven { url = "https://maven.parchmentmc.org" } // Parchment
+    flatDir { dirs 'libs' }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "ends_delight" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
 }
 
 dependencies {
-    mappings loom.layered() {
-        it.officialMojangMappings {
-            setNameSyntheticMembers(false)
-        }
-        it.parchment("org.parchmentmc.data:parchment-${rootProject.parchment_version}")
-    }
-
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    modImplementation "curse.maven:farmers-delight-refabricated-993166:${project.fd_version}"
-
+    // Farmer's Delight Refabricated: đặt jar 26.3 vào libs
+    implementation files("libs/FarmersDelight-${project.fdrf_version}.jar")
 }
 
 processResources {
@@ -40,34 +44,19 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 21
+    options.encoding = "UTF-8"
+    options.release = 25
+    options.compilerArgs << "-Xmaxerrs" << "2000"
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
-    }
-}
-
-// configure the maven publication
-publishing {
-    publications {
-        create("mavenJava", MavenPublication) {
-            artifactId = project.archives_base_name
-            from components.java
-        }
-    }
-
-    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-    repositories {
-        // Add repositories to publish to here.
-        // Notice: This block does NOT have the same function as the block in the top level.
-        // The repositories here will be used for publishing your artifact, not for
-        // retrieving dependencies.
     }
 }

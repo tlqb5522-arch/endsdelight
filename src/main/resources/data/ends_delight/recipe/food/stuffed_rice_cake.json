@@ -2,23 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:crops/rice"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "fabric:type": "fabric:any",
-      "ingredients": [
-        {
-          "item": "minecraft:chorus_fruit"
-        },
-        {
-          "item": "ends_delight:chorus_fruit_grain"
-        }
-      ]
-    }
+    "#c:crops/rice",
+    "minecraft:sugar",
+    [
+      "minecraft:chorus_fruit",
+      "ends_delight:chorus_fruit_grain"
+    ]
   ],
   "result": {
     "id": "ends_delight:stuffed_rice_cake",

@@ -1,168 +1,132 @@
 package cn.foggyhillside.ends_delight.registry;
 
-import cn.foggyhillside.ends_delight.FoodList;
-import cn.foggyhillside.ends_delight.item.*;
-import cn.foggyhillside.ends_delight.utility.Utils;
+import cn.foggyhillside.ends_delight.EDFoodValues;
+import cn.foggyhillside.ends_delight.EndsDelight;
+import cn.foggyhillside.ends_delight.item.BubbleTeaItem;
+import cn.foggyhillside.ends_delight.item.ChorusFlowerTeaItem;
+import cn.foggyhillside.ends_delight.item.ConsumableChorusItem;
+import cn.foggyhillside.ends_delight.item.DrinkableChorusItem;
+import cn.foggyhillside.ends_delight.item.EndermanGristleItem;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
 import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
-import vectorwing.farmersdelight.common.item.DrinkableItem;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 
-import java.util.function.Supplier;
+import static vectorwing.farmersdelight.common.registry.ModItems.basicItem;
+import static vectorwing.farmersdelight.common.registry.ModItems.bowlFoodItem;
+import static vectorwing.farmersdelight.common.registry.ModItems.drinkItem;
+import static vectorwing.farmersdelight.common.registry.ModItems.foodItem;
+import static vectorwing.farmersdelight.common.registry.ModItems.knifeItem;
 
-public class ModItems {
-    public static <B extends Item> Supplier<B> regItem(String name, Supplier<B> supplier) {
-        return Utils.register(name, supplier, BuiltInRegistries.ITEM);
+// 26.3: đăng ký vật phẩm cần ResourceKey trong Item.Properties; hiệu ứng ăn uống qua component Consumable.
+public final class ModItems {
+    private ModItems() {
     }
 
-    //BlockItem
-    public static final Supplier<Item> CHORUS_FRUIT_CRATE = regItem("chorus_fruit_crate",
-            () -> new BlockItem(ModBlocks.CHORUS_FRUIT_CRATE.get(), new Item.Properties()));
-    public static final Supplier<Item> END_STOVE = regItem("end_stove",
-            () -> new BlockItem(ModBlocks.END_STOVE.get(), new Item.Properties()));
-    //knife
-    public static final Supplier<Item> DRAGON_EGG_SHELL_KNIFE = regItem("dragon_egg_shell_knife",
-            () -> new KnifeItem(ModMaterials.DRAGON_EGG_SHELL, new Item.Properties().attributes(KnifeItem.createAttributes(
-                    ModMaterials.DRAGON_EGG_SHELL, 0.5F, -2.0F))));
-    public static final Supplier<Item> PURPUR_KNIFE = regItem("purpur_knife",
-            () -> new KnifeItem(ModMaterials.PURPUR, new Item.Properties().attributes(KnifeItem.createAttributes(
-                    ModMaterials.PURPUR, 0.5F, -2.0F))));
-    public static final Supplier<Item> END_STONE_KNIFE = regItem("end_stone_knife",
-            () -> new KnifeItem(ModMaterials.END_STONE, new Item.Properties().attributes(KnifeItem.createAttributes(
-                    ModMaterials.END_STONE, 0.5F, -2.0F))));
-    public static final Supplier<Item> DRAGON_TOOTH_KNIFE = regItem("dragon_tooth_knife",
-            () -> new KnifeItem(ModMaterials.DRAGON_TOOTH, new Item.Properties().attributes(KnifeItem.createAttributes(
-                    ModMaterials.DRAGON_TOOTH, 0.5F, -2.0F))));
-    //Ingredients And Other Foods
-    public static final Supplier<Item> ENDER_PEARL_GRAIN = regItem("ender_pearl_grain",
-            () -> new Item(new Item.Properties()));
-    public static final Supplier<Item> CHORUS_FRUIT_GRAIN = regItem("chorus_fruit_grain",
-            () -> new Item(new Item.Properties().food(FoodList.CHORUS_FRUIT_GRAIN)));
-    public static final Supplier<Item> CHORUS_SUCCULENT = regItem("chorus_succulent",
-            () -> new BlockItem(ModBlocks.CHORUS_SUCCULENT.get(), new Item.Properties().food(FoodList.CHORUS_SUCCULENT)));
-    public static final Supplier<Item> DRIED_CHORUS_FLOWER = regItem("dried_chorus_flower",
-            () -> new Item(new Item.Properties()));
-    public static final Supplier<Item> DRAGON_TOOTH = regItem("dragon_tooth",
-            () -> new Item(new Item.Properties()));
-    public static final Supplier<Item> NON_HATCHABLE_DRAGON_EGG = regItem("non_hatchable_dragon_egg",
-            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-    public static final Supplier<Item> HALF_DRAGON_EGG_SHELL = regItem("half_dragon_egg_shell",
-            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
-    public static final Supplier<Item> LIQUID_DRAGON_EGG = regItem("liquid_dragon_egg",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.LIQUID_DRAGON_EGG), true));
-    public static final Supplier<Item> FRIED_DRAGON_EGG = regItem("fried_dragon_egg",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.FRIED_DRAGON_EGG), true));
-    public static final Supplier<Item> SHULKER_MEAT = regItem("shulker_meat",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.SHULKER_MEAT), true));
-    public static final Supplier<Item> SHULKER_MEAT_SLICE = regItem("shulker_meat_slice",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.SHULKER_MEAT_SLICE), true));
-    public static final Supplier<Item> ROASTED_SHULKER_MEAT = regItem("roasted_shulker_meat",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ROASTED_SHULKER_MEAT), true));
-    public static final Supplier<Item> ROASTED_SHULKER_MEAT_SLICE = regItem("roasted_shulker_meat_slice",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ROASTED_SHULKER_MEAT_SLICE), true));
-    public static final Supplier<Item> DRAGON_LEG = regItem("dragon_leg",
-            () -> new Item(new Item.Properties().food(FoodList.DRAGON_LEG)));
-    public static final Supplier<Item> SMOKED_DRAGON_LEG = regItem("smoked_dragon_leg",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.SMOKED_DRAGON_LEG), true));
-    public static final Supplier<Item> RAW_DRAGON_MEAT = regItem("raw_dragon_meat",
-            () -> new Item(new Item.Properties().food(FoodList.RAW_DRAGON_MEAT)));
-    public static final Supplier<Item> ROASTED_DRAGON_MEAT = regItem("roasted_dragon_meat",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ROASTED_DRAGON_MEAT), true));
-    public static final Supplier<Item> RAW_DRAGON_MEAT_CUTS = regItem("raw_dragon_meat_cuts",
-            () -> new Item(new Item.Properties().food(FoodList.RAW_DRAGON_MEAT_CUTS)));
-    public static final Supplier<Item> ROASTED_DRAGON_MEAT_CUTS = regItem("roasted_dragon_meat_cuts",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ROASTED_DRAGON_MEAT_CUTS), true));
-    public static final Supplier<Item> RAW_ENDERMITE_MEAT = regItem("raw_ender_mite_meat",
-            () -> new Item(new Item.Properties().food(FoodList.RAW_ENDERMITE_MEAT)));
-    public static final Supplier<Item> DRIED_ENDERMITE_MEAT = regItem("dried_endermite_meat",
-            () -> new Item(new Item.Properties().food(FoodList.DRIED_ENDERMITE_MEAT)));
-    public static final Supplier<Item> ENDERMAN_GRISTLE = regItem("enderman_gristle",
-            () -> new EndermanGristleItem(new Item.Properties().food(FoodList.ENDERMAN_GRISTLE), 0.3F, false));
-    public static final Supplier<Item> CHORUS_SAUCE = regItem("chorus_sauce",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.CHORUS_SAUCE).craftRemainder(Items.BOWL).stacksTo(64)));
-    public static final Supplier<Item> SHULKER_OMELETTE_MIXTURE = regItem("shulker_omelette_mixture",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.SHULKER_OMELETTE_MIXTURE), true));
-    public static final Supplier<Item> SHULKER_OMELETTE = regItem("shulker_omelette",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.SHULKER_OMELETTE), true));
-    public static final Supplier<Item> RAW_ENDER_SAUSAGE = regItem("raw_ender_sausage",
-            () -> new EndermanGristleItem(new Item.Properties().food(FoodList.RAW_ENDER_SAUSAGE), 0.3F, false));
-    public static final Supplier<Item> ENDER_SAUSAGE = regItem("ender_sausage",
-            () -> new EndermanGristleItem(new Item.Properties().food(FoodList.ENDER_SAUSAGE), 0.2F, true, true));
-    public static final Supplier<Item> ENDER_BAMBOO_RICE = regItem("ender_bamboo_rice",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ENDER_BAMBOO_RICE), true));
-    public static final Supplier<Item> STUFFED_RICE_CAKE = regItem("stuffed_rice_cake",
-            () -> new ConsumableChorusItem(new Item.Properties().food(FoodList.STUFFED_RICE_CAKE), true));
-    public static final Supplier<Item> CHORUS_FLOWER_PIE = regItem("chorus_flower_pie",
-            () -> new ConsumableChorusItem(new Item.Properties().food(FoodList.CHORUS_FLOWER_PIE), true, true));
-    public static final Supplier<Item> CHORUS_COOKIE = regItem("chorus_cookie",
-            () -> new ConsumableChorusItem(new Item.Properties().food(FoodList.CHORUS_COOKIE), true));
-    public static final Supplier<Item> CHORUS_FRUIT_POPSICLE = regItem("chorus_fruit_popsicle",
-            () -> new ChorusFruitPopsicleItem(new Item.Properties().food(FoodList.CHORUS_FRUIT_POPSICLE).stacksTo(16)));
-    //Drink
-    public static final Supplier<Item> CHORUS_FRUIT_WINE = regItem("chorus_fruit_wine",
-            () -> new ChorusFruitWineItem(new Item.Properties().food(FoodList.CHORUS_FRUIT_WINE).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16)));
-    public static final Supplier<Item> CHORUS_FRUIT_MILK_TEA = regItem("chorus_fruit_milk_tea",
-            () -> new BubbleTeaItem(new Item.Properties().food(FoodList.CHORUS_FRUIT_MILK_TEA).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
-    public static final Supplier<Item> BUBBLE_TEA = regItem("bubble_tea",
-            () -> new BubbleTeaItem(new Item.Properties().food(FoodList.BUBBLE_TEA).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
-    public static final Supplier<Item> DRAGON_BREATH_SODA = regItem("dragon_breath_soda",
-            () -> new DrinkableItem(new Item.Properties().food(FoodList.DRAGON_BREATH_SODA).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true));
-    public static final Supplier<Item> CHORUS_FLOWER_TEA = regItem("chorus_flower_tea",
-            () -> new ChorusFlowerTeaItem(new Item.Properties().food(FoodList.CHORUS_FLOWER_TEA).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, true));
-    //Pie
-    public static final Supplier<Item> CHORUS_FRUIT_PIE = regItem("chorus_fruit_pie",
-            () -> new BlockItem(ModBlocks.CHORUS_FRUIT_PIE.get(), new Item.Properties()));
-    public static final Supplier<Item> CHORUS_FRUIT_PIE_SLICE = regItem("chorus_fruit_pie_slice",
-            () -> new ConsumableChorusItem(new Item.Properties().food(FoodValues.PIE_SLICE), true, true));
-    //Congee
-    public static final Supplier<Item> ENDER_CONGEE = regItem("ender_congee",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ENDER_CONGEE).craftRemainder(Items.BOWL).stacksTo(16), true));
-    //Soup
-    public static final Supplier<Item> DRAGON_BREATH_AND_CHORUS_SOUP = regItem("dragon_breath_and_chorus_soup",
-            () -> new DrinkableChorusItem(new Item.Properties().food(FoodList.DRAGON_BREATH_AND_CHORUS_SOUP).craftRemainder(Items.BOWL).stacksTo(16), true, true));
-    public static final Supplier<Item> SHULKER_SOUP = regItem("shulker_soup",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.SHULKER_SOUP).craftRemainder(Items.BOWL).stacksTo(16), true));
-    //ConsumableItem
-    public static final Supplier<Item> ENDER_NOODLE = regItem("ender_noodle",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ENDER_NOODLE).craftRemainder(Items.BOWL).stacksTo(16), true));
-    public static final Supplier<Item> ENDERMAN_GRISTLE_STEW = regItem("enderman_gristle_stew",
-            () -> new EndermanGristleItem(new Item.Properties().food(FoodList.ENDERMAN_GRISTLE_STEW).craftRemainder(Items.BOWL).stacksTo(16), 0.2F, true, true));
-    public static final Supplier<Item> STIR_FRIED_SHULKER_MEAT = regItem("stir_fried_shulker_meat",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.STIR_FRIED_SHULKER_MEAT).stacksTo(16).craftRemainder(Items.BOWL), true));
-    public static final Supplier<Item> ROASTED_DRAGON_STEAK = regItem("roasted_dragon_steak",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ROASTED_DRAGON_STEAK).stacksTo(16).craftRemainder(Items.BOWL), true));
-    public static final Supplier<Item> END_MIXED_SALAD = regItem("end_mixed_salad",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.END_MIXED_SALAD).craftRemainder(Items.BOWL).stacksTo(16), true));
-    public static final Supplier<Item> ASSORTED_SALAD = regItem("assorted_salad",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.ASSORTED_SALAD).craftRemainder(Items.SHULKER_SHELL).stacksTo(16), true));
-    //BarbecueStick
-    public static final Supplier<Item> END_BARBECUE_STICK = regItem("end_barbecue_stick",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.END_BARBECUE_STICK), true));
-    //Feast
-    public static final Supplier<Item> DRAGON_LEG_BLOCK = regItem("dragon_leg_with_sauce_block",
-            () -> new BlockItem(ModBlocks.DRAGON_LEG_BLOCK.get(), new Item.Properties().stacksTo(1)));
-    public static final Supplier<Item> DRAGON_LEG_WITH_SAUCE = regItem("dragon_leg_with_sauce",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.DRAGON_LEG_WITH_SAUCE).stacksTo(16).craftRemainder(Items.BOWL), true));
-    public static final Supplier<Item> STEAMED_DRAGON_EGG_BLOCK = regItem("steamed_dragon_egg_block",
-            () -> new BlockItem(ModBlocks.STEAMED_DRAGON_EGG_BLOCK.get(), new Item.Properties().stacksTo(1)));
-    public static final Supplier<Item> STEAMED_DRAGON_EGG = regItem("steamed_dragon_egg",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.STEAMED_DRAGON_EGG).craftRemainder(Items.BOWL).stacksTo(16), true));
-    public static final Supplier<Item> DRAGON_MEAT_STEW_BLOCK = regItem("dragon_meat_stew_block",
-            () -> new BlockItem(ModBlocks.DRAGON_MEAT_STEW_BLOCK.get(), new Item.Properties().stacksTo(1)));
-    public static final Supplier<Item> DRAGON_MEAT_STEW = regItem("dragon_meat_stew",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.DRAGON_MEAT_STEW).craftRemainder(Items.BOWL).stacksTo(16), true));
-    public static final Supplier<Item> GRILLED_SHULKER_BLOCK = regItem("grilled_shulker_block",
-            () -> new BlockItem(ModBlocks.GRILLED_SHULKER_BLOCK.get(), new Item.Properties().stacksTo(1)));
-    public static final Supplier<Item> GRILLED_SHULKER = regItem("grilled_shulker",
-            () -> new ConsumableItem(new Item.Properties().food(FoodList.GRILLED_SHULKER).craftRemainder(Items.BOWL).stacksTo(16), true));
+    // BlockItem
+    public static final Item CHORUS_FRUIT_CRATE = registerBlock("chorus_fruit_crate", ModBlocks.CHORUS_FRUIT_CRATE, basicItem());
+    public static final Item END_STOVE = registerBlock("end_stove", ModBlocks.END_STOVE, basicItem());
+    // Dao
+    public static final Item DRAGON_EGG_SHELL_KNIFE = register("dragon_egg_shell_knife", KnifeItem::new, knifeItem(ModMaterials.DRAGON_EGG_SHELL));
+    public static final Item PURPUR_KNIFE = register("purpur_knife", KnifeItem::new, knifeItem(ModMaterials.PURPUR));
+    public static final Item END_STONE_KNIFE = register("end_stone_knife", KnifeItem::new, knifeItem(ModMaterials.END_STONE));
+    public static final Item DRAGON_TOOTH_KNIFE = register("dragon_tooth_knife", KnifeItem::new, knifeItem(ModMaterials.DRAGON_TOOTH));
+    // Nguyên liệu và món khác
+    public static final Item ENDER_PEARL_GRAIN = register("ender_pearl_grain", Item::new, basicItem());
+    public static final Item CHORUS_FRUIT_GRAIN = register("chorus_fruit_grain", Item::new, foodItem(EDFoodValues.CHORUS_FRUIT_GRAIN, EDFoodValues.FAST));
+    public static final Item CHORUS_SUCCULENT = registerBlock("chorus_succulent", ModBlocks.CHORUS_SUCCULENT, foodItem(EDFoodValues.CHORUS_SUCCULENT, EDFoodValues.FAST));
+    public static final Item DRIED_CHORUS_FLOWER = register("dried_chorus_flower", Item::new, basicItem());
+    public static final Item DRAGON_TOOTH = register("dragon_tooth", Item::new, basicItem());
+    public static final Item NON_HATCHABLE_DRAGON_EGG = register("non_hatchable_dragon_egg", Item::new, basicItem().rarity(Rarity.RARE));
+    public static final Item HALF_DRAGON_EGG_SHELL = register("half_dragon_egg_shell", Item::new, basicItem().rarity(Rarity.UNCOMMON));
+    public static final Item LIQUID_DRAGON_EGG = register("liquid_dragon_egg", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.LIQUID_DRAGON_EGG, EDFoodValues.LIQUID_DRAGON_EGG_FX));
+    public static final Item FRIED_DRAGON_EGG = register("fried_dragon_egg", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.FRIED_DRAGON_EGG, EDFoodValues.FRIED_DRAGON_EGG_FX));
+    public static final Item SHULKER_MEAT = register("shulker_meat", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.SHULKER_MEAT, EDFoodValues.SHULKER_MEAT_FX));
+    public static final Item SHULKER_MEAT_SLICE = register("shulker_meat_slice", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.SHULKER_MEAT_SLICE, EDFoodValues.SHULKER_MEAT_SLICE_FX));
+    public static final Item ROASTED_SHULKER_MEAT = register("roasted_shulker_meat", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.ROASTED_SHULKER_MEAT, EDFoodValues.ROASTED_SHULKER_MEAT_FX));
+    public static final Item ROASTED_SHULKER_MEAT_SLICE = register("roasted_shulker_meat_slice", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.ROASTED_SHULKER_MEAT_SLICE, EDFoodValues.ROASTED_SHULKER_MEAT_SLICE_FX));
+    public static final Item DRAGON_LEG = register("dragon_leg", Item::new, foodItem(EDFoodValues.DRAGON_LEG));
+    public static final Item SMOKED_DRAGON_LEG = register("smoked_dragon_leg", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.SMOKED_DRAGON_LEG, EDFoodValues.SMOKED_DRAGON_LEG_FX));
+    public static final Item RAW_DRAGON_MEAT = register("raw_dragon_meat", Item::new, foodItem(EDFoodValues.RAW_DRAGON_MEAT));
+    public static final Item ROASTED_DRAGON_MEAT = register("roasted_dragon_meat", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.ROASTED_DRAGON_MEAT, EDFoodValues.ROASTED_DRAGON_MEAT_FX));
+    public static final Item RAW_DRAGON_MEAT_CUTS = register("raw_dragon_meat_cuts", Item::new, foodItem(EDFoodValues.RAW_DRAGON_MEAT_CUTS, EDFoodValues.FAST));
+    public static final Item ROASTED_DRAGON_MEAT_CUTS = register("roasted_dragon_meat_cuts", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.ROASTED_DRAGON_MEAT_CUTS, EDFoodValues.ROASTED_DRAGON_MEAT_CUTS_FX));
+    public static final Item RAW_ENDERMITE_MEAT = register("raw_ender_mite_meat", Item::new, foodItem(EDFoodValues.RAW_ENDERMITE_MEAT));
+    public static final Item DRIED_ENDERMITE_MEAT = register("dried_endermite_meat", Item::new, foodItem(EDFoodValues.DRIED_ENDERMITE_MEAT));
+    public static final Item ENDERMAN_GRISTLE = register("enderman_gristle", p -> new EndermanGristleItem(p, 0.3F, false, false), foodItem(EDFoodValues.ENDERMAN_GRISTLE, EDFoodValues.FAST));
+    public static final Item CHORUS_SAUCE = register("chorus_sauce", ConsumableItem::new, foodItem(EDFoodValues.CHORUS_SAUCE).craftRemainder(Items.BOWL));
+    public static final Item SHULKER_OMELETTE_MIXTURE = register("shulker_omelette_mixture", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.SHULKER_OMELETTE_MIXTURE, EDFoodValues.SHULKER_OMELETTE_MIXTURE_FX));
+    public static final Item SHULKER_OMELETTE = register("shulker_omelette", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.SHULKER_OMELETTE, EDFoodValues.SHULKER_OMELETTE_FX));
+    public static final Item RAW_ENDER_SAUSAGE = register("raw_ender_sausage", p -> new EndermanGristleItem(p, 0.3F, false, false), foodItem(EDFoodValues.RAW_ENDER_SAUSAGE));
+    public static final Item ENDER_SAUSAGE = register("ender_sausage", p -> new EndermanGristleItem(p, 0.2F, true, true), foodItem(EDFoodValues.ENDER_SAUSAGE, EDFoodValues.ENDER_SAUSAGE_FX));
+    public static final Item ENDER_BAMBOO_RICE = register("ender_bamboo_rice", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.ENDER_BAMBOO_RICE, EDFoodValues.ENDER_BAMBOO_RICE_FX));
+    public static final Item STUFFED_RICE_CAKE = register("stuffed_rice_cake", p -> new ConsumableChorusItem(p, true, true), foodItem(EDFoodValues.STUFFED_RICE_CAKE));
+    public static final Item CHORUS_FLOWER_PIE = register("chorus_flower_pie", p -> new ConsumableChorusItem(p, true, true), foodItem(EDFoodValues.CHORUS_FLOWER_PIE, EDFoodValues.CHORUS_FLOWER_PIE_FX));
+    public static final Item CHORUS_COOKIE = register("chorus_cookie", p -> new ConsumableChorusItem(p, true, true), foodItem(EDFoodValues.CHORUS_COOKIE));
+    public static final Item CHORUS_FRUIT_POPSICLE = register("chorus_fruit_popsicle", p -> new ConsumableChorusItem(p, true, false), foodItem(EDFoodValues.CHORUS_FRUIT_POPSICLE, EDFoodValues.POPSICLE).stacksTo(16));
+    // Đồ uống
+    public static final Item CHORUS_FRUIT_WINE = register("chorus_fruit_wine", p -> new DrinkableChorusItem(p, false, true), drinkItem(EDFoodValues.CHORUS_FRUIT_WINE).food(EDFoodValues.DRINK));
+    public static final Item CHORUS_FRUIT_MILK_TEA = register("chorus_fruit_milk_tea", BubbleTeaItem::new, drinkItem(EDFoodValues.DRINK_PLAIN).food(EDFoodValues.CHORUS_FRUIT_MILK_TEA));
+    public static final Item BUBBLE_TEA = register("bubble_tea", BubbleTeaItem::new, drinkItem(EDFoodValues.DRINK_PLAIN).food(EDFoodValues.BUBBLE_TEA));
+    public static final Item DRAGON_BREATH_SODA = register("dragon_breath_soda", p -> new ConsumableItem(p, true), drinkItem(EDFoodValues.DRAGON_BREATH_SODA).food(EDFoodValues.DRINK));
+    public static final Item CHORUS_FLOWER_TEA = register("chorus_flower_tea", ChorusFlowerTeaItem::new, drinkItem(EDFoodValues.CHORUS_FLOWER_TEA).food(EDFoodValues.DRINK));
+    // Bánh
+    public static final Item CHORUS_FRUIT_PIE = registerBlock("chorus_fruit_pie", ModBlocks.CHORUS_FRUIT_PIE, basicItem());
+    public static final Item CHORUS_FRUIT_PIE_SLICE = register("chorus_fruit_pie_slice", p -> new ConsumableChorusItem(p, true, true), foodItem(FoodValues.PIE_SLICE, EDFoodValues.PIE_SLICE));
+    // Cháo
+    public static final Item ENDER_CONGEE = register("ender_congee", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.ENDER_CONGEE, EDFoodValues.ENDER_CONGEE_FX));
+    // Súp
+    public static final Item DRAGON_BREATH_AND_CHORUS_SOUP = register("dragon_breath_and_chorus_soup", p -> new DrinkableChorusItem(p, true, true), bowlFoodItem(EDFoodValues.DRAGON_BREATH_AND_CHORUS_SOUP, EDFoodValues.DRAGON_BREATH_AND_CHORUS_SOUP_FX));
+    public static final Item SHULKER_SOUP = register("shulker_soup", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.SHULKER_SOUP, EDFoodValues.SHULKER_SOUP_FX));
+    // Món bát
+    public static final Item ENDER_NOODLE = register("ender_noodle", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.ENDER_NOODLE, EDFoodValues.ENDER_NOODLE_FX));
+    public static final Item ENDERMAN_GRISTLE_STEW = register("enderman_gristle_stew", p -> new EndermanGristleItem(p, 0.2F, true, true), bowlFoodItem(EDFoodValues.ENDERMAN_GRISTLE_STEW, EDFoodValues.ENDERMAN_GRISTLE_STEW_FX));
+    public static final Item STIR_FRIED_SHULKER_MEAT = register("stir_fried_shulker_meat", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.STIR_FRIED_SHULKER_MEAT, EDFoodValues.STIR_FRIED_SHULKER_MEAT_FX));
+    public static final Item ROASTED_DRAGON_STEAK = register("roasted_dragon_steak", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.ROASTED_DRAGON_STEAK, EDFoodValues.ROASTED_DRAGON_STEAK_FX));
+    public static final Item END_MIXED_SALAD = register("end_mixed_salad", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.END_MIXED_SALAD, EDFoodValues.END_MIXED_SALAD_FX));
+    public static final Item ASSORTED_SALAD = register("assorted_salad", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.ASSORTED_SALAD, EDFoodValues.ASSORTED_SALAD_FX).craftRemainder(Items.SHULKER_SHELL).stacksTo(16));
+    // Xiên nướng
+    public static final Item END_BARBECUE_STICK = register("end_barbecue_stick", p -> new ConsumableItem(p, true), foodItem(EDFoodValues.END_BARBECUE_STICK, EDFoodValues.END_BARBECUE_STICK_FX));
+    // Món tiệc
+    public static final Item DRAGON_LEG_BLOCK = registerBlock("dragon_leg_with_sauce_block", ModBlocks.DRAGON_LEG_BLOCK, basicItem().stacksTo(1));
+    public static final Item DRAGON_LEG_WITH_SAUCE = register("dragon_leg_with_sauce", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.DRAGON_LEG_WITH_SAUCE, EDFoodValues.DRAGON_LEG_WITH_SAUCE_FX));
+    public static final Item STEAMED_DRAGON_EGG_BLOCK = registerBlock("steamed_dragon_egg_block", ModBlocks.STEAMED_DRAGON_EGG_BLOCK, basicItem().stacksTo(1));
+    public static final Item STEAMED_DRAGON_EGG = register("steamed_dragon_egg", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.STEAMED_DRAGON_EGG, EDFoodValues.STEAMED_DRAGON_EGG_FX));
+    public static final Item DRAGON_MEAT_STEW_BLOCK = registerBlock("dragon_meat_stew_block", ModBlocks.DRAGON_MEAT_STEW_BLOCK, basicItem().stacksTo(1));
+    public static final Item DRAGON_MEAT_STEW = register("dragon_meat_stew", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.DRAGON_MEAT_STEW, EDFoodValues.DRAGON_MEAT_STEW_FX));
+    public static final Item GRILLED_SHULKER_BLOCK = registerBlock("grilled_shulker_block", ModBlocks.GRILLED_SHULKER_BLOCK, basicItem().stacksTo(1));
+    public static final Item GRILLED_SHULKER = register("grilled_shulker", p -> new ConsumableItem(p, true), bowlFoodItem(EDFoodValues.GRILLED_SHULKER, EDFoodValues.GRILLED_SHULKER_FX));
+
+    private static ResourceKey<Item> key(String path) {
+        return ResourceKey.create(Registries.ITEM, EndsDelight.id(path));
+    }
+
+    public static Item register(String path, Function<Item.Properties, Item> factory, Item.Properties properties) {
+        ResourceKey<Item> key = key(path);
+        properties.setId(key);
+        return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties));
+    }
+
+    public static Item registerBlock(String path, Block block, Item.Properties properties) {
+        return registerBlock(path, block, BlockItem::new, properties);
+    }
+
+    public static Item registerBlock(String path, Block block, BiFunction<Block, Item.Properties, Item> factory, Item.Properties properties) {
+        ResourceKey<Item> key = key(path);
+        properties.setId(key).useBlockDescriptionPrefix();
+        return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(block, properties));
+    }
 
     public static void touch() {
-
     }
-
 }

@@ -2,32 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "fabric:type": "fabric:any",
-      "ingredients": [
-        {
-          "item": "minecraft:chorus_fruit"
-        },
-        {
-          "item": "ends_delight:chorus_fruit_grain"
-        }
-      ]
-    },
-    {
-      "item": "ends_delight:chorus_succulent"
-    },
-    {
-      "item": "ends_delight:chorus_succulent"
-    },
-    {
-      "tag": "c:crops/cabbage"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    [
+      "minecraft:chorus_fruit",
+      "ends_delight:chorus_fruit_grain"
+    ],
+    "ends_delight:chorus_succulent",
+    "ends_delight:chorus_succulent",
+    "#c:crops/cabbage",
+    "#c:crops/tomato",
+    "minecraft:bowl"
   ],
   "result": {
     "id": "ends_delight:end_mixed_salad",

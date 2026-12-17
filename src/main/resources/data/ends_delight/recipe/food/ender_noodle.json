@@ -1,43 +1,16 @@
 {
   "type": "farmersdelight:cooking",
   "ingredients": [
-    {
-      "tag": "ends_delight:shulker_meat"
-    },
-    {
-      "item": "ends_delight:dried_endermite_meat"
-    },
-    {
-      "item": "ends_delight:chorus_sauce"
-    },
-    {
-      "fabric:type": "fabric:any",
-      "ingredients": [
-        {
-          "item": "minecraft:warped_fungus"
-        },
-        {
-          "item": "minecraft:crimson_fungus"
-        },
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:red_mushroom"
-        }
-      ]
-    },
-    {
-      "fabric:type": "fabric:any",
-      "ingredients": [
-        {
-          "tag": "c:foods/dough"
-        },
-        {
-          "tag": "c:foods/pasta"
-        }
-      ]
-    }
+    "#ends_delight:shulker_meat",
+    "ends_delight:dried_endermite_meat",
+    "ends_delight:chorus_sauce",
+    [
+      "minecraft:warped_fungus",
+      "minecraft:crimson_fungus",
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom"
+    ],
+    "#ends_delight:dough_or_pasta"
   ],
   "result": {
     "id": "ends_delight:ender_noodle",
