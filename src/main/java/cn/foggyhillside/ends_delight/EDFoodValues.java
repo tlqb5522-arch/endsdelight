@@ -6,7 +6,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import net.minecraft.world.item.consume_effects.ExtinguishConsumeEffect;
 import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
@@ -124,7 +123,7 @@ public final class EDFoodValues {
     public static final Consumable SHULKER_OMELETTE_FX = eat(false, fx(MobEffects.LEVITATION, 5, 1), fx(MobEffects.REGENERATION, 5, 0));
     public static final Consumable ENDER_BAMBOO_RICE_FX = eat(false, fx(MobEffects.REGENERATION, 15, 1), fx(ModEffects.NOURISHMENT, 180, 0));
     // Kem que: ăn nhanh và dập lửa như Kem que dưa hấu của FD
-    public static final Consumable POPSICLE = Consumables.defaultFood().consumeSeconds(0.8F).onConsume(new ExtinguishConsumeEffect()).build();
+    public static final Consumable POPSICLE = FoodValues.ConsumableValues.MELON_POPSICLE;
     public static final Consumable PIE_SLICE = FoodValues.ConsumableValues.PIE_SLICE;
 
     // Đồ uống

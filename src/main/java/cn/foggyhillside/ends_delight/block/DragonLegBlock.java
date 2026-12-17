@@ -1,7 +1,6 @@
 package cn.foggyhillside.ends_delight.block;
 
 import cn.foggyhillside.ends_delight.registry.ModItems;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -38,7 +37,6 @@ import vectorwing.farmersdelight.common.utility.TextUtils;
 // Đùi rồng sốt: món tiệc 2 ô (như giường), 6 phần, múc bằng Bát. 26.3: useItemOn trả InteractionResult,
 // updateShape đổi chữ ký, thông báo trên thanh hành động qua sendOverlayMessage.
 public class DragonLegBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<DragonLegBlock> CODEC = simpleCodec(DragonLegBlock::new);
     public static final EnumProperty<BedPart> PART = BlockStateProperties.BED_PART;
     public static final IntegerProperty SERVINGS = IntegerProperty.create("servings", 0, 6);
 
@@ -126,11 +124,6 @@ public class DragonLegBlock extends HorizontalDirectionalBlock {
     public DragonLegBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(SERVINGS, 6).setValue(PART, BedPart.HEAD));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

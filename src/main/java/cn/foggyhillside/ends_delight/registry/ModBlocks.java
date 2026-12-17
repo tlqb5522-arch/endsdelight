@@ -31,7 +31,7 @@ public final class ModBlocks {
             ChorusSucculentBlock::new,
             Properties.of().strength(0.0F, 0.0F).mapColor(MapColor.COLOR_PURPLE)
                     .lightLevel(state -> 1 + 2 * state.getValue(ChorusSucculentBlock.SUCCULENT))
-                    .sound(SoundType.FUNGUS).noOcclusion().pushReaction(PushReaction.DESTROY));
+                    .sound(SoundType.FUNGUS).noOcclusion().pushReaction(PushReaction.POPPED));
     public static final Block STEAMED_DRAGON_EGG_BLOCK = register("steamed_dragon_egg_block",
             properties -> new DragonEggFeastBlock(properties, () -> ModItems.STEAMED_DRAGON_EGG, true),
             Properties.ofFullCopy(Blocks.DRAGON_EGG));
@@ -46,7 +46,7 @@ public final class ModBlocks {
             Properties.ofFullCopy(Blocks.BRICKS).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 13 : 0));
     public static final Block DRAGON_LEG_BLOCK = register("dragon_leg_with_sauce_block",
             DragonLegBlock::new,
-            Properties.ofFullCopy(Blocks.CAKE).pushReaction(PushReaction.DESTROY));
+            Properties.ofFullCopy(Blocks.CAKE).pushReaction(PushReaction.POPPED));
     public static final Block CHORUS_FRUIT_CRATE = register("chorus_fruit_crate",
             Block::new,
             Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));

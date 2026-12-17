@@ -36,7 +36,7 @@ public final class Utils {
             return;
         }
         float range = EDCommonConfigs.TELEPORT_RANGE_SIZE.get();
-        if (!new TeleportRandomlyConsumeEffect(range).apply(level, stack, consumer)) {
+        if (!new TeleportRandomlyConsumeEffect(range, true).apply(level, stack, consumer)) {
             return;
         }
         if (consumer instanceof Player player && !player.isCreative()) {

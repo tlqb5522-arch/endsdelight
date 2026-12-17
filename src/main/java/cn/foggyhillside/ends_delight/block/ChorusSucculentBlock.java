@@ -1,6 +1,5 @@
 package cn.foggyhillside.ends_delight.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +25,6 @@ import org.jspecify.annotations.Nullable;
 // Cây mọng nước chorus: đặt chồng tối đa 3 cây một ô; phân xương trên Đá End thì lên đủ 3.
 // 26.3: BushBlock đổi thành VegetationBlock; updateShape và phân xương đổi chữ ký.
 public class ChorusSucculentBlock extends VegetationBlock implements BonemealableBlock {
-    public static final MapCodec<ChorusSucculentBlock> CODEC = simpleCodec(ChorusSucculentBlock::new);
     public static final IntegerProperty SUCCULENT = IntegerProperty.create("succulent", 1, 3);
 
     protected static final VoxelShape ONE_SHAPE = Block.box(6.0D, 0.0D, 6.0D, 10.0D, 6.0D, 10.0D);
@@ -36,11 +34,6 @@ public class ChorusSucculentBlock extends VegetationBlock implements Bonemealabl
     public ChorusSucculentBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(SUCCULENT, 1));
-    }
-
-    @Override
-    protected MapCodec<? extends VegetationBlock> codec() {
-        return CODEC;
     }
 
     @Override
