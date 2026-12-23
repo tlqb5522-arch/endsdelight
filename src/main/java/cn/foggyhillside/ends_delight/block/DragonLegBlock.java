@@ -200,7 +200,7 @@ public class DragonLegBlock extends HorizontalDirectionalBlock {
             InteractionHand hand, BlockHitResult hit) {
         int servings = state.getValue(SERVINGS);
         if (servings == 0) {
-            level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.WOOD.breakSound().orElseThrow().value(), SoundSource.PLAYERS, 1.0F, 1.0F);
             level.destroyBlock(pos, true);
             return InteractionResult.SUCCESS;
         }

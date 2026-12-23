@@ -14,7 +14,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
@@ -31,7 +30,7 @@ public final class ModBlocks {
             ChorusSucculentBlock::new,
             Properties.of().strength(0.0F, 0.0F).mapColor(MapColor.COLOR_PURPLE)
                     .lightLevel(state -> 1 + 2 * state.getValue(ChorusSucculentBlock.SUCCULENT))
-                    .sound(SoundType.FUNGUS).noOcclusion().pushReaction(PushReaction.POPPED));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.FUNGUS).noOcclusion().pushReaction(PushReaction.POPPED));
     public static final Block STEAMED_DRAGON_EGG_BLOCK = register("steamed_dragon_egg_block",
             properties -> new DragonEggFeastBlock(properties, () -> ModItems.STEAMED_DRAGON_EGG, true),
             Properties.ofFullCopy(Blocks.DRAGON_EGG));
@@ -49,7 +48,7 @@ public final class ModBlocks {
             Properties.ofFullCopy(Blocks.CAKE).pushReaction(PushReaction.POPPED));
     public static final Block CHORUS_FRUIT_CRATE = register("chorus_fruit_crate",
             Block::new,
-            Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+            Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD));
 
     public static Block register(String name, Function<Properties, Block> factory, Properties properties) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, EndsDelight.id(name));
